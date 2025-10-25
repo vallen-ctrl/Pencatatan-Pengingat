@@ -1,0 +1,31 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model pengingat {
+  id          Int      @id @default(autoincrement())
+  sendername  String   @db.VarChar(400)
+  timestart   DateTime @db.Timestamp(6)
+  timefinish  DateTime @db.Timestamp(6)
+  description String?
+  isfinish    Boolean? @default(false)
+  iduser      String?  @db.VarChar(20)
+  title       String   @db.VarChar(100)
+  users       users?   @relation(fields: [iduser], references: [id_user], onDelete: NoAction, onUpdate: NoAction, map: "fk_users")
+}
+
+model users {
+  id_user        String      @id @db.VarChar(20)
+  username       String      @db.VarChar(100)
+  id_spreadsheet String      @db.VarChar(50)
+  apikey         String?     @db.VarChar(50)
+  timestep       DateTime?   @db.Timestamp(6)
+  premium        Boolean?    @default(false)
+  pengingat      pengingat[]
+}
